@@ -1,0 +1,67 @@
+<div class="dashboard">
+
+  <!-- Top bar -->
+  <header class="topbar">
+    <div class="topbar-logo">Keezy<span>.</span></div>
+    <div style="display:flex; align-items:center; gap:20px;">
+      <span class="topbar-user">{{ user?.email }}</span>
+      <button class="btn-logout" (click)="logout()">Déconnexion</button>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="dashboard-body">
+
+    <h2 class="dashboard-greeting">
+      Bonjour, <em>{{ displayName }}</em>
+    </h2>
+    <p class="dashboard-sub">Voici un aperçu de votre espace Keezy.</p>
+
+    <!-- Quick stats (placeholder) -->
+    <div class="cards">
+      <div class="card">
+        <div class="card-label">Solde estimé</div>
+        <div class="card-value">—<span class="card-unit">TND</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Dépenses ce mois</div>
+        <div class="card-value negative">—<span class="card-unit">TND</span></div>
+      </div>
+      <div class="card">
+        <div class="card-label">Revenus ce mois</div>
+        <div class="card-value positive">—<span class="card-unit">TND</span></div>
+      </div>
+    </div>
+
+    <!-- Profile info -->
+    <div class="section-title">Informations du compte</div>
+    <div class="profile-grid" *ngIf="user">
+      <div class="profile-item">
+        <div class="profile-item-label">Nom complet</div>
+        <div class="profile-item-value">{{ user.prenom || '—' }} {{ user.nom || '' }}</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-item-label">Nom d'utilisateur</div>
+        <div class="profile-item-value">{{ user.nomUtilisateur || '—' }}</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-item-label">Email</div>
+        <div class="profile-item-value">{{ user.email }}</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-item-label">Téléphone</div>
+        <div class="profile-item-value">{{ user.telephone || '—' }}</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-item-label">Rôle</div>
+        <div class="profile-item-value">{{ user.role }}</div>
+      </div>
+      <div class="profile-item">
+        <div class="profile-item-label">Membre depuis</div>
+        <div class="profile-item-value">{{ formattedDate }}</div>
+      </div>
+    </div>
+
+  </main>
+
+</div>

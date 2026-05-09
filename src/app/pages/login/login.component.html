@@ -1,0 +1,72 @@
+<div class="auth-page">
+
+  <!-- Left panel -->
+  <div class="auth-panel auth-left">
+    <div class="auth-logo">Keezy<span>.</span></div>
+
+    <p class="auth-tagline">
+      Votre argent,<br>
+      <em>maîtrisé.</em>
+    </p>
+
+    <p class="auth-desc">
+      Suivez vos dépenses, gérez vos catégories et visualisez vos finances en un seul endroit.
+    </p>
+
+    <div class="auth-features">
+      <div class="auth-feature">
+        <div class="auth-feature-dot"></div>
+        Suivi des transactions en temps réel
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-dot"></div>
+        Catégories personnalisées
+      </div>
+      <div class="auth-feature">
+        <div class="auth-feature-dot"></div>
+        Rapports mensuels détaillés
+      </div>
+    </div>
+  </div>
+
+  <!-- Right panel -->
+  <div class="auth-panel auth-right">
+    <h1 class="auth-form-title">Connexion</h1>
+    <p class="auth-form-subtitle">Pas encore de compte ? <a routerLink="/register">S'inscrire</a></p>
+
+    <form class="auth-form" (ngSubmit)="onSubmit()" #f="ngForm">
+
+      <div *ngIf="error" class="alert alert-error">{{ error }}</div>
+
+      <div class="form-group">
+        <label for="email">Adresse email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="vous@exemple.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="motDePasse">Mot de passe</label>
+        <input
+          id="motDePasse"
+          type="password"
+          name="motDePasse"
+          [(ngModel)]="motDePasse"
+          placeholder="••••••••"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary" [disabled]="loading">
+        {{ loading ? 'Connexion...' : 'Se connecter' }}
+      </button>
+
+    </form>
+  </div>
+
+</div>
